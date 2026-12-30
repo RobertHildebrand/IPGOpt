@@ -1,0 +1,132 @@
+name: Release checks and manual PyPI upload
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Leave blank for checks only. To publish, run on the release tag and enter its full name.
+        required: false
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build ninja highspy ortools
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          "CMAKE_GENERATOR=Ninja" >> $env:GITHUB_ENV
+          "CXX=$((Get-Command g++).Source)" >> $env:GITHUB_ENV
+          "CMAKE_ARGS=-DCMAKE_EXE_LINKER_FLAGS=-static" >> $env:GITHUB_ENV
+      - if: runner.os == 'macOS'
+        run: echo MACOSX_DEPLOYMENT_TARGET=14.0 >> "$GITHUB_ENV"
+      - if: runner.os != 'Linux'
+        run: python -m build
+      - if: runner.os == 'Linux'
+        run: |
+          python -m build --sdist
+          docker run --rm -v "$PWD/dist:/out" quay.io/pypa/manylinux_2_28_x86_64 bash -euc '
+            export PATH=/opt/python/cp312-cp312/bin:$PATH
+            python -m pip wheel --no-deps /out/*.tar.gz -w /tmp/wheels
+            auditwheel repair --plat manylinux_2_28_x86_64 -w /out /tmp/wheels/*.whl
+          '
+      - name: Install the wheel
+        shell: bash
+        run: python -m pip install --no-index dist/*.whl
+      - name: Check Windows runtime dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-ChildItem (python -I -c "import ipgopt;print(ipgopt._BINARY.parent)") -Filter *.exe | ForEach-Object {
+            $deps = objdump -p $_.FullName | Select-String 'DLL Name'
+            if ($LASTEXITCODE -ne 0 -or $deps -match 'libstdc|libgcc|libwinpthread') { throw "Check runtime dependencies" }
+          }
+      - run: ipgopt exact examples/cycle.ipg --seconds 1
+      - run: python -I -c "import ipgopt; r=ipgopt.solve('examples/cycle.ipg',method='exact'); assert r['regret']==r['lower_bound']==1"
+      - run: python -I -m unittest discover -s tests -v
+      - if: runner.os != 'Linux'
+        shell: bash
+        run: mkdir wheels && cp dist/*.whl wheels/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ runner.os }}
+          path: ${{ runner.os == 'Linux' && 'dist/' || 'wheels/' }}
+          if-no-files-found: error
+          retention-days: 5
+
+  validate:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: dist
+      - run: python -m pip install twine
+      - run: python -m twine check --strict dist/*
+      - name: Validate distribution set and release metadata
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          python - <<'PY'
+          import email, os, pathlib, tarfile, zipfile
+          files = list(pathlib.Path("dist").iterdir())
+          assert len(files) == 4
+          for platform in ["manylinux", "macosx", "win_amd64"]:
+              assert sum(platform in p.name and p.suffix == ".whl" for p in files) == 1
+          for p in files:
+              if p.suffix == ".whl":
+                  with zipfile.ZipFile(p) as z:
+                      raw = z.read(next(n for n in z.namelist() if n.endswith(".dist-info/METADATA")))
+              else:
+                  assert p.name == "ipgopt-0.2.0.tar.gz"
+                  with tarfile.open(p) as t:
+                      raw = t.extractfile("ipgopt-0.2.0/PKG-INFO").read()
+              m = email.message_from_bytes(raw)
+              assert m["Name"].lower() == "ipgopt" and m["Version"] == "0.2.0"
+              if os.getenv("CONFIRM"):
+                  assert os.environ["CONFIRM"] == os.environ["GITHUB_REF_NAME"] == "v" + m["Version"]
+                  assert not any(c.startswith("Private ::") for c in m.get_all("Classifier", []))
+          PY
+          sha256sum dist/* >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated
+          path: dist/
+          retention-days: 5
+
+  publish:
+    needs: validate
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'RobertHildebrand/IPGOpt' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/tags/v0.2.0' &&
+      inputs.confirm == 'v0.2.0'
+    runs-on: ubuntu-latest
+    environment: pypi
+    concurrency: pypi-release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: validated
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

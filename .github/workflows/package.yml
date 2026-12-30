@@ -1,0 +1,26 @@
+name: Test Python distribution
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  installed:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build
+      - run: python -m build
+      - run: |
+          python -m pip install dist/*.whl highspy ortools
+          ipgopt exact examples/cycle.ipg --seconds 1
+          python -I -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipgopt-${{ matrix.os }}-${{ matrix.python }}
+          path: dist/*

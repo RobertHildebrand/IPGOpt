@@ -1,0 +1,15 @@
+# IPGOpt 0.2.0 · December 31, 2026
+
+The first public release is planned for macOS and Linux. It covers pure strategies under independent constraints. Mixed and generalized Nash games are planned separately.
+
+## Build and test
+
+From this directory, use Python 3.10 or newer and a C++17 toolchain.
+
+    python -m pip install build
+    python -m build
+    python -m pip install dist/*.whl highspy ortools
+    ipgopt exact examples/cycle.ipg --seconds 1
+    python -I -m unittest discover -s tests -v
+
+Run the tests from the project root so relative example paths resolve. Optional Gurobi tests require a working license. A compatible wheel needs no compiler. Windows x64 builds use MinGW-w64 with Ninja and static runtime linkage. The default MSVC build is unsupported.
