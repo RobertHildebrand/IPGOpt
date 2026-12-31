@@ -6,6 +6,25 @@ IPGOpt lets each player choose binary decisions under private linear constraints
 
 Robert Hildebrand and Hyunwoo Lee · 0.2.0
 
+## How fast is IPGOpt?
+
+**Weighted core returned a verified pure equilibrium 22.47× faster than RRR-BRD at the median.** With three seconds per program on 48 knapsack games, weighted core succeeded on 43 games and RRR-BRD on 42. Weighted core finished first on all 42 they both solved. On a separate public collection, it won all 54 shared successes.
+
+| Task | Methods in order | Solved | Shared | Median speedup |
+| --- | --- | ---: | ---: | ---: |
+| Find a pure equilibrium · 48 games, 3 s | Weighted core vs RRR-BRD | 43 vs 42 | 42 | **22.47×** |
+| Same test | Weighted core vs adapted Zero Regrets | 43 vs 34 | 34 | **28.29×** |
+| Same test | Weighted core vs our Cut-and-Play implementation | 43 vs 12 | 12 | **83.61×** |
+| Find a pure equilibrium · 72 public games, 1 s | Weighted core vs RRR-BRD | 57 vs 54 | 54 | **22.95×** |
+| Prove best welfare or absence · 72 public games, 1 s | BZR vs open-source ZERO | 39 vs 24 | 24 | **2.32×** |
+| First equilibrium · 150 ARC games, 1,800 s | BZR vs ZR | 119 vs 114 | 114 | **12.35×** |
+
+For each game both methods solved, we divided the second method’s wall time by the first method’s wall time. The table reports the median of these ratios. The short tests include startup. Adapted Zero Regrets can keep working after finding an equilibrium, and only pure returns count for Cut-and-Play.
+
+**Discovery and proof are different tasks.** On Virginia Tech’s ARC cluster, the hybrid of deletion and BZR proved optimality or nonexistence on 140 games to BZR’s 125, but took **2.09× as long** at the median on their 125 shared proofs.
+
+[Explore the performance profiles](https://roberthildebrand.github.io/IPGOpt/#profiles) for all games, including timeouts, or [read the benchmark protocols](book/IPG-Monograph-R39.pdf#page=9). These comparisons cover specific implementations and game families.
+
 ## Companion monograph
 
 [**Integer Programming Games, Part I — Pure Nash Equilibria**](book/README.md) accompanies IPGOpt. The reading guide links to the algorithm index, computational comparisons and worked examples. [Download the PDF](book/IPG-Monograph-R39.pdf) · 299 pages.
