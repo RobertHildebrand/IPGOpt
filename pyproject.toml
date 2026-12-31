@@ -10,7 +10,12 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-classifiers = ["Private :: Do Not Upload", "Operating System :: POSIX"]
+classifiers = ["Operating System :: POSIX :: Linux", "Operating System :: MacOS :: MacOS X", "Operating System :: Microsoft :: Windows"]
+
+[project.urls]
+Homepage = "https://roberthildebrand.github.io/IPGOpt/"
+Source = "https://github.com/RobertHildebrand/IPGOpt"
+Issues = "https://github.com/RobertHildebrand/IPGOpt/issues"
 
 [project.scripts]
 ipgopt = "ipgopt:main"

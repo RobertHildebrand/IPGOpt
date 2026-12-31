@@ -23,17 +23,21 @@ For each game both methods solved, we divided the second method’s wall time by
 
 **Discovery and proof are different tasks.** On Virginia Tech’s ARC cluster, the hybrid of deletion and BZR proved optimality or nonexistence on 140 games to BZR’s 125, but took **2.09× as long** at the median on their 125 shared proofs.
 
-[Explore the performance profiles](https://roberthildebrand.github.io/IPGOpt/#profiles) for all games, including timeouts, or [read the benchmark protocols](book/IPG-Monograph-R39.pdf#page=9). These comparisons cover specific implementations and game families.
+[Explore the performance profiles](https://roberthildebrand.github.io/IPGOpt/#profiles) for all games, including timeouts, or [read the benchmark protocols](https://github.com/RobertHildebrand/IPGOpt/blob/main/book/IPG-Monograph-R39.pdf#page=9). These comparisons cover specific implementations and game families.
 
 ## Companion monograph
 
-[**Integer Programming Games, Part I — Pure Nash Equilibria**](book/README.md) accompanies IPGOpt. The reading guide links to the algorithm index, computational comparisons and worked examples. [Download the PDF](book/IPG-Monograph-R39.pdf) · 299 pages.
+[**Integer Programming Games, Part I — Pure Nash Equilibria**](https://github.com/RobertHildebrand/IPGOpt/blob/main/book/README.md) accompanies IPGOpt. The reading guide links to the algorithm index, computational comparisons and worked examples. [Download the PDF](https://github.com/RobertHildebrand/IPGOpt/blob/main/book/IPG-Monograph-R39.pdf) · 299 pages.
 
 The MIT license covers the software. The monograph is distributed separately under its own terms.
 
 ## Install
 
-Use Python 3.10 or newer on macOS or Linux. Run these commands in the standalone source directory. Source builds require a C++17 toolchain. A compatible wheel needs no compiler.
+    python -m pip install ipgopt
+
+On Windows, use the wheel or the [MinGW-w64 build instructions](https://github.com/RobertHildebrand/IPGOpt/blob/main/RELEASE.md).
+
+Use Python 3.10 or later. Wheels are built for Windows x64, macOS 14 or later on Apple Silicon, and Linux x86-64 with glibc 2.24 or later. For a source installation on macOS or Linux, run these commands in the standalone source directory. Source builds require a C++17 toolchain. A compatible wheel needs no compiler.
 
 ```sh
 python3 -m venv .venv
@@ -41,7 +45,7 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-For a downloaded wheel, give pip the path to the wheel instead. After publication, install from PyPI with `python -m pip install ipgopt`.
+For a downloaded wheel, give pip the path to the wheel instead.
 
 ## Two buyers and three items
 
@@ -88,7 +92,7 @@ game = ipg.from_gurobi(
 result = game.solve(objective="max_welfare")
 ```
 
-The importer takes a snapshot of private linear rows and binary bounds. Use costs instead of payoffs to minimize each player's expense. See the [complete example](tutorials/10_gurobi_import.ipynb) and [conversion guide](docs/guide.md#convert-a-gurobi-model).
+The importer takes a snapshot of private linear rows and binary bounds. Use costs instead of payoffs to minimize each player's expense. See the [complete example](https://github.com/RobertHildebrand/IPGOpt/blob/main/tutorials/10_gurobi_import.ipynb) and [conversion guide](https://github.com/RobertHildebrand/IPGOpt/blob/main/docs/guide.md#convert-a-gurobi-model).
 
 ## Choose a question
 
@@ -223,13 +227,13 @@ HiGHS, SCIP and Gurobi can solve individual binary responses. The ZR and BZR met
 
 ## Explore
 
-- [Interactive documentation](docs/index.html)
-- [Modeling and solver guide](docs/guide.md)
-- [Ten illustrated notebooks with mathematical models, code and worked solutions](tutorials/README.md)
-- [Reproduce comparisons](benchmarks/README.md)
-- [Native file format and command line](docs/native.md)
-- [Adapter interface](PLUGINS.md)
-- [Release checks](RELEASE.md)
+- [Website and computational comparisons](https://roberthildebrand.github.io/IPGOpt/)
+- [Modeling and solver guide](https://github.com/RobertHildebrand/IPGOpt/blob/main/docs/guide.md)
+- [Ten illustrated notebooks with mathematical models, code and worked solutions](https://github.com/RobertHildebrand/IPGOpt/blob/main/tutorials/README.md)
+- [Reproduce comparisons](https://github.com/RobertHildebrand/IPGOpt/blob/main/benchmarks/README.md)
+- [Native file format and command line](https://github.com/RobertHildebrand/IPGOpt/blob/main/docs/native.md)
+- [Adapter interface](https://github.com/RobertHildebrand/IPGOpt/blob/main/PLUGINS.md)
+- [Release checks](https://github.com/RobertHildebrand/IPGOpt/blob/main/RELEASE.md)
 
 This version addresses pure strategies and independent feasible sets. Its algebraic variables are binary. The Cournot template separately supports integer quantities. Generalized Nash games with shared constraints and mixed-equilibrium algorithms are outside this release.
 
