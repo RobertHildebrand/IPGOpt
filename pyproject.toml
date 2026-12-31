@@ -25,4 +25,4 @@ highs = ["highspy>=1.9"]
 wheel.packages = ["ipgmodels"]
 wheel.py-api = "py3"
 sdist.include = ["src/**", "ipgopt.py", "column_pool.py", "examples/*.ipg", "CMakeLists.txt", "ipgmodels/*.py", "docs/*.md", "docs/*.html", "tutorials/*.ipynb", "tutorials/*.md", "benchmarks/*.py", "benchmarks/*.md", "RELEASE.md", "PLUGINS.md", "tests/*.py", "tests/*.txt"]
-sdist.exclude = ["bin", "build", "dist", ".venv", "**/__pycache__/**", "**/*.pyc"]
+sdist.exclude = ["book/**", "bin", "build", "dist", ".venv", "**/__pycache__/**", "**/*.pyc"]

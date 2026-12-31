@@ -6,6 +6,12 @@ IPGOpt lets each player choose binary decisions under private linear constraints
 
 Robert Hildebrand and Hyunwoo Lee · 0.2.0
 
+## Companion monograph
+
+[**Integer Programming Games, Part I — Pure Nash Equilibria**](book/README.md) accompanies IPGOpt. The reading guide links to the algorithm index, computational comparisons and worked examples. [Download the PDF](book/IPG-Monograph-R39.pdf) · 299 pages.
+
+The MIT license covers the software. The monograph is distributed separately under its own terms.
+
 ## Install
 
 Use Python 3.10 or newer on macOS or Linux. Run these commands in the standalone source directory. Source builds require a C++17 toolchain. A compatible wheel needs no compiler.
