@@ -1,0 +1,109 @@
+game,objective,mode,seconds,status,regret,welfare,ontime,hit,proof,absent,path,decisions,advice
+max_welfare-signed-0,max_welfare,adaptive,0.008250457933172584,optimal,0,248,True,True,True,False,deletion,rule,4.0978193283081055e-08
+max_welfare-signed-0,max_welfare,auto,0.005849541048519313,optimal,0,248,True,True,True,False,deletion,,0
+max_welfare-signed-0,max_welfare,agentic,0.4480204579886049,optimal,0,248,True,True,True,False,weighted-core > deletion,ollama > rule,0.4301004169974476
+equilibrium-signed-1,equilibrium,adaptive,0.09682179102674127,equilibrium,0,34304,True,True,False,False,weighted-core,rule,1.25030055642128e-07
+equilibrium-signed-1,equilibrium,auto,0.04577604203950614,equilibrium,0,34304,True,True,False,False,weighted-core,,0
+equilibrium-signed-1,equilibrium,agentic,0.5650840840535238,equilibrium,0,34304,True,True,False,False,weighted-core,ollama,0.4562714579515159
+equilibrium-directed-5,equilibrium,auto,3.0321122499881312,limit,9,28934,False,False,False,False,core,,0
+equilibrium-directed-5,equilibrium,agentic,3.0279839580180123,limit,,,False,False,False,False,core > brd,ollama > rule,0.4436136248987168
+equilibrium-directed-5,equilibrium,adaptive,3.0349104999331757,limit,,,False,False,False,False,brd > core,rule > rule,1.25030055642128e-07
+max_welfare-signed-1,max_welfare,adaptive,0.005857375101186335,optimal,0,332,True,True,True,False,deletion,rule,4.109460860490799e-08
+max_welfare-signed-1,max_welfare,agentic,0.5133622919674963,optimal,0,332,True,True,True,False,weighted-core > deletion,ollama > rule,0.5034033328993246
+max_welfare-signed-1,max_welfare,auto,0.004914917051792145,optimal,0,332,True,True,True,False,deletion,,0
+max_welfare-signed-2,max_welfare,agentic,0.37646624993067235,optimal,0,551,True,True,True,False,weighted-core > deletion,ollama > rule,0.3675193750532344
+max_welfare-signed-2,max_welfare,auto,0.004157542018219829,optimal,0,551,True,True,True,False,deletion,,0
+max_welfare-signed-2,max_welfare,adaptive,0.0035314171109348536,optimal,0,551,True,True,True,False,deletion,rule,1.6600824892520905e-07
+max_welfare-positive-5,max_welfare,auto,0.05244316696189344,optimal,0,547,True,True,True,False,bzr,,0
+max_welfare-positive-5,max_welfare,adaptive,0.00473208399489522,optimal,0,547,True,True,True,False,deletion,rule,4.0978193283081055e-08
+max_welfare-positive-5,max_welfare,agentic,0.38182458304800093,optimal,0,547,True,True,True,False,weighted-core > deletion,ollama > rule,0.37246970797423273
+max_welfare-signed-5,max_welfare,auto,0.004526125034317374,optimal,0,498,True,True,True,False,deletion,,0
+max_welfare-signed-5,max_welfare,agentic,0.36883545794989914,optimal,0,498,True,True,True,False,weighted-core > deletion,ollama > rule,0.35785262496210635
+max_welfare-signed-5,max_welfare,adaptive,0.005190416006371379,optimal,0,498,True,True,True,False,deletion,rule,8.300412446260452e-08
+equilibrium-signed-3,equilibrium,agentic,1.5843196659116074,equilibrium,0,18947,True,True,False,False,weighted-core,fallback-TimeoutError,1.4978089579381049
+equilibrium-signed-3,equilibrium,auto,0.03592212498188019,equilibrium,0,18947,True,True,False,False,weighted-core,,0
+equilibrium-signed-3,equilibrium,adaptive,0.05721100000664592,equilibrium,0,18947,True,True,False,False,weighted-core,rule,4.202593117952347e-08
+max_welfare-positive-1,max_welfare,adaptive,0.005586208077147603,optimal,0,428,True,True,True,False,deletion,rule,4.202593117952347e-08
+max_welfare-positive-1,max_welfare,auto,0.004626667010597885,optimal,0,428,True,True,True,False,bzr,,0
+max_welfare-positive-1,max_welfare,agentic,1.5134712089784443,optimal,0,428,True,True,True,False,deletion,fallback-TimeoutError,1.5008703749626875
+equilibrium-signed-2,equilibrium,adaptive,0.11024924996308982,equilibrium,0,39435,True,True,False,False,weighted-core,rule,8.393544703722e-08
+equilibrium-signed-2,equilibrium,agentic,1.6020343330455944,equilibrium,0,39435,True,True,False,False,weighted-core,fallback-TimeoutError,1.4978251670254394
+equilibrium-signed-2,equilibrium,auto,0.05709654197562486,equilibrium,0,39435,True,True,False,False,weighted-core,,0
+equilibrium-positive-4,equilibrium,agentic,1.6009872920112684,equilibrium,0,79508,True,True,False,False,weighted-core,fallback-TimeoutError,1.4978626660304144
+equilibrium-positive-4,equilibrium,auto,0.05997499998193234,equilibrium,0,79508,True,True,False,False,weighted-core,,0
+equilibrium-positive-4,equilibrium,adaptive,0.1017898750724271,equilibrium,0,79508,True,True,False,False,weighted-core,rule,8.300412446260452e-08
+equilibrium-directed-1,equilibrium,adaptive,3.032261040993035,limit,,,False,False,False,False,brd > core,rule > rule,1.6705598682165146e-07
+equilibrium-directed-1,equilibrium,agentic,3.025839333073236,limit,,,False,False,False,False,core > brd,ollama > rule,1.3564147499855608
+equilibrium-directed-1,equilibrium,auto,3.029826374957338,limit,33,26023,False,False,False,False,core,,0
+max_welfare-directed-1,max_welfare,agentic,0.4716386670479551,optimal,0,337,True,True,True,False,brd > deletion,ollama > rule,0.465769249945879
+max_welfare-directed-1,max_welfare,auto,0.0038458750350400805,optimal,0,337,True,True,True,False,deletion,,0
+max_welfare-directed-1,max_welfare,adaptive,0.003515999997034669,optimal,0,337,True,True,True,False,deletion,rule,4.0978193283081055e-08
+equilibrium-signed-0,equilibrium,auto,0.03523945901542902,equilibrium,0,18588,True,True,False,False,weighted-core,,0
+equilibrium-signed-0,equilibrium,agentic,0.528888333006762,equilibrium,0,18588,True,True,False,False,weighted-core,ollama,0.4431130000157282
+equilibrium-signed-0,equilibrium,adaptive,0.05921245797071606,equilibrium,0,18588,True,True,False,False,weighted-core,rule,4.202593117952347e-08
+equilibrium-signed-4,equilibrium,agentic,0.5007018329342827,equilibrium,0,33658,True,True,False,False,weighted-core,ollama,0.3963179159909487
+equilibrium-signed-4,equilibrium,adaptive,0.08248929097317159,equilibrium,0,33658,True,True,False,False,weighted-core,rule,8.300412446260452e-08
+equilibrium-signed-4,equilibrium,auto,0.046970374998636544,equilibrium,0,33658,True,True,False,False,weighted-core,,0
+max_welfare-directed-2,max_welfare,agentic,0.47312025004066527,optimal,0,528,True,True,True,False,brd > deletion,ollama > rule,0.4596165409311652
+max_welfare-directed-2,max_welfare,adaptive,0.00672179099638015,optimal,0,528,True,True,True,False,deletion,rule,1.2491364032030106e-07
+max_welfare-directed-2,max_welfare,auto,0.006151582929305732,optimal,0,528,True,True,True,False,deletion,,0
+max_welfare-directed-5,max_welfare,adaptive,0.005586707964539528,optimal,0,396,True,True,True,False,deletion,rule,1.25030055642128e-07
+max_welfare-directed-5,max_welfare,auto,0.004912375006824732,optimal,0,396,True,True,True,False,deletion,,0
+max_welfare-directed-5,max_welfare,agentic,0.38591770792845637,optimal,0,396,True,True,True,False,brd > deletion,ollama > rule,0.3803837918676436
+max_welfare-directed-3,max_welfare,auto,0.004647541092708707,optimal,0,170,True,True,True,False,deletion,,0
+max_welfare-directed-3,max_welfare,adaptive,0.006991083035245538,optimal,0,170,True,True,True,False,deletion,rule,4.202593117952347e-08
+max_welfare-directed-3,max_welfare,agentic,0.3639101660810411,optimal,0,170,True,True,True,False,brd > deletion,ollama > rule,0.3556097079999745
+equilibrium-positive-2,equilibrium,adaptive,0.13187604199629277,equilibrium,0,117584,True,True,False,False,weighted-core,rule,8.393544703722e-08
+equilibrium-positive-2,equilibrium,auto,0.07251266704406589,equilibrium,0,117584,True,True,False,False,weighted-core,,0
+equilibrium-positive-2,equilibrium,agentic,0.5772923750337213,equilibrium,0,117584,True,True,False,False,weighted-core,ollama,0.44552591699175537
+equilibrium-positive-1,equilibrium,auto,0.05519133294001222,equilibrium,0,80553,True,True,False,False,weighted-core,,0
+equilibrium-positive-1,equilibrium,agentic,0.516254167072475,equilibrium,0,80553,True,True,False,False,weighted-core,ollama,0.39126895798835903
+equilibrium-positive-1,equilibrium,adaptive,0.09904512506909668,equilibrium,0,80553,True,True,False,False,weighted-core,rule,8.300412446260452e-08
+max_welfare-signed-3,max_welfare,agentic,0.7562278340337798,optimal,0,263,True,True,True,False,weighted-core > deletion,ollama > rule,0.7466984159545973
+max_welfare-signed-3,max_welfare,adaptive,0.004367791931144893,optimal,0,263,True,True,True,False,deletion,rule,8.300412446260452e-08
+max_welfare-signed-3,max_welfare,auto,0.004020666936412454,optimal,0,263,True,True,True,False,deletion,,0
+equilibrium-positive-5,equilibrium,agentic,0.5741562909679487,equilibrium,0,118278,True,True,False,False,weighted-core,ollama,0.43996812496334314
+equilibrium-positive-5,equilibrium,adaptive,0.1269594170153141,equilibrium,0,118278,True,True,False,False,weighted-core,rule,8.300412446260452e-08
+equilibrium-positive-5,equilibrium,auto,0.07044270797632635,equilibrium,0,118278,True,True,False,False,weighted-core,,0
+equilibrium-directed-3,equilibrium,agentic,3.014481667079963,limit,,,False,False,False,False,core > brd,ollama > rule,0.42497966601513326
+equilibrium-directed-3,equilibrium,adaptive,3.0349521660245955,limit,,,False,False,False,False,brd > core,rule > rule,1.2398231774568558e-07
+equilibrium-directed-3,equilibrium,auto,3.0285309999017045,limit,15,16101,False,False,False,False,core,,0
+equilibrium-directed-4,equilibrium,auto,3.0827356659574434,limit,26,26958,False,False,False,False,core,,0
+equilibrium-directed-4,equilibrium,adaptive,3.034190999926068,limit,,,False,False,False,False,brd > core,rule > rule,2.0791776478290558e-07
+equilibrium-directed-4,equilibrium,agentic,3.0259321669582278,limit,,,False,False,False,False,core > brd,ollama > rule,0.3651150841033086
+equilibrium-positive-0,equilibrium,auto,0.03824749996419996,equilibrium,0,34325,True,True,False,False,weighted-core,,0
+equilibrium-positive-0,equilibrium,adaptive,0.062190875061787665,equilibrium,0,34325,True,True,False,False,weighted-core,rule,4.202593117952347e-08
+equilibrium-positive-0,equilibrium,agentic,1.5780184159521013,equilibrium,0,34325,True,True,False,False,weighted-core,fallback-TimeoutError,1.4979316670214757
+max_welfare-directed-4,max_welfare,auto,0.00508833397179842,optimal,0,452,True,True,True,False,deletion,,0
+max_welfare-directed-4,max_welfare,agentic,1.510187792009674,optimal,0,452,True,True,True,False,deletion,fallback-TimeoutError,1.5020097920205444
+max_welfare-directed-4,max_welfare,adaptive,0.004473207984119654,optimal,0,452,True,True,True,False,deletion,rule,8.405186235904694e-08
+equilibrium-positive-3,equilibrium,adaptive,0.0720583749935031,equilibrium,0,36143,True,True,False,False,weighted-core,rule,2.9208604246377945e-07
+equilibrium-positive-3,equilibrium,agentic,1.5761324169579893,equilibrium,0,36143,True,True,False,False,weighted-core,fallback-TimeoutError,1.4984614580171183
+equilibrium-positive-3,equilibrium,auto,0.03872854192741215,equilibrium,0,36143,True,True,False,False,weighted-core,,0
+max_welfare-positive-0,max_welfare,auto,0.005947832949459553,optimal,0,241,True,True,True,False,bzr,,0
+max_welfare-positive-0,max_welfare,agentic,1.5139115829952061,optimal,0,241,True,True,True,False,deletion,fallback-TimeoutError,1.5021028750343248
+max_welfare-positive-0,max_welfare,adaptive,0.00484891701489687,optimal,0,241,True,True,True,False,deletion,rule,4.202593117952347e-08
+max_welfare-positive-2,max_welfare,adaptive,0.005861082929186523,optimal,0,573,True,True,True,False,deletion,rule,1.6693957149982452e-07
+max_welfare-positive-2,max_welfare,agentic,1.5072788329562172,optimal,0,573,True,True,True,False,deletion,fallback-TimeoutError,1.501962042064406
+max_welfare-positive-2,max_welfare,auto,0.005061042029410601,optimal,0,573,True,True,True,False,bzr,,0
+max_welfare-signed-4,max_welfare,auto,0.005288125015795231,optimal,0,434,True,True,True,False,deletion,,0
+max_welfare-signed-4,max_welfare,adaptive,0.004745541955344379,optimal,0,434,True,True,True,False,deletion,rule,8.300412446260452e-08
+max_welfare-signed-4,max_welfare,agentic,1.5139470829162747,optimal,0,434,True,True,True,False,deletion,fallback-TimeoutError,1.500926333013922
+max_welfare-positive-3,max_welfare,agentic,1.5096130419988185,optimal,0,229,True,True,True,False,deletion,fallback-TimeoutError,1.502134250011295
+max_welfare-positive-3,max_welfare,auto,0.0037765420274809003,optimal,0,229,True,True,True,False,bzr,,0
+max_welfare-positive-3,max_welfare,adaptive,0.004828875069506466,optimal,0,229,True,True,True,False,deletion,rule,4.202593117952347e-08
+equilibrium-directed-0,equilibrium,adaptive,3.0257657089969143,limit,,,False,False,False,False,brd > core,rule > rule,2.50060111284256e-07
+equilibrium-directed-0,equilibrium,auto,3.021074958029203,limit,17,15196,False,False,False,False,core,,0
+equilibrium-directed-0,equilibrium,agentic,3.0287996670231223,limit,,,False,False,False,False,brd > core,fallback-TimeoutError > rule,1.5019478329923004
+max_welfare-directed-0,max_welfare,adaptive,0.005270665977150202,optimal,0,251,True,True,True,False,deletion,rule,8.300412446260452e-08
+max_welfare-directed-0,max_welfare,agentic,1.4618931660661474,optimal,0,251,True,True,True,False,brd > deletion,ollama > rule,1.454375667963177
+max_welfare-directed-0,max_welfare,auto,0.0062093749875202775,optimal,0,251,True,True,True,False,deletion,,0
+equilibrium-signed-5,equilibrium,auto,0.061302624992094934,equilibrium,0,37744,True,True,False,False,weighted-core,,0
+equilibrium-signed-5,equilibrium,adaptive,0.0941472080303356,equilibrium,0,37744,True,True,False,False,weighted-core,rule,8.300412446260452e-08
+equilibrium-signed-5,equilibrium,agentic,0.5897025419399142,equilibrium,0,37744,True,True,False,False,weighted-core,ollama,0.48742941697128117
+max_welfare-positive-4,max_welfare,agentic,0.4754289169795811,optimal,0,380,True,True,True,False,weighted-core > deletion,ollama > rule,0.46188241604249924
+max_welfare-positive-4,max_welfare,adaptive,0.005447541945613921,optimal,0,380,True,True,True,False,deletion,rule,8.300412446260452e-08
+max_welfare-positive-4,max_welfare,auto,0.006215250003151596,optimal,0,380,True,True,True,False,bzr,,0
+equilibrium-directed-2,equilibrium,agentic,3.0301877920283005,limit,,,False,False,False,False,core > brd,ollama > rule,0.4164069580147043
+equilibrium-directed-2,equilibrium,auto,3.0463501249905676,limit,12,30045,False,False,False,False,core,,0
+equilibrium-directed-2,equilibrium,adaptive,3.0473024169914424,limit,,,False,False,False,False,brd > core,rule > rule,1.2596137821674347e-07
