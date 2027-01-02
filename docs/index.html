@@ -16,7 +16,7 @@ details{padding:15px 0;border-bottom:1px solid var(--line)}summary{cursor:pointe
 @media(max-width:760px){main{display:block}aside{display:none}header div,main,nav{padding:22px 18px}nav{gap:12px;font-size:13px}nav b{width:100%}td,th{padding:6px}pre{font-size:13px}}
 details img{max-width:100%;height:auto;display:block;margin:1em auto}math[display="block"]{display:block;overflow-x:auto;padding:.45em 0}pre.output{background:#eef7f5;color:#112f40;border-left:4px solid #05645b}</style></head><body>
 <nav><b>IPGOpt</b><a href="#install">Install</a><a href="#convert-a-gurobi-model">Gurobi import</a><a href="#model">Model</a><a href="#labs">Tutorials</a><a href="#compare-like-with-like">Benchmarks</a></nav>
-<header><div><small>PYTHON &nbsp; / &nbsp; PURE NASH EQUILIBRIA &nbsp; / &nbsp; 0.2.0</small>
+<header><div><small>PYTHON &nbsp; / &nbsp; PURE NASH EQUILIBRIA &nbsp; / &nbsp; 0.2.1</small>
 <h1>Who would change<br>their decision?</h1>
 <p>Write a private integer program for each player. Find a stable plan, measure the gain from switching, or prove which equilibrium maximizes total utility.</p></div></header>
 <main><aside><strong>On this page</strong><a href="#install">Installation</a><a href="#two-buyers-and-three-items">First model</a><a href="#try">Explore capacity</a><a href="#choose-a-question">Objectives</a><a href="#convert-a-gurobi-model">Gurobi import</a><a href="#model">Modeling</a><a href="#control-the-algorithm">Algorithms</a><a href="#read-the-result">Certificates</a><a href="#labs">Worked notebooks</a><a href="#compare-like-with-like">Benchmarking</a></aside>
@@ -26,7 +26,7 @@ details img{max-width:100%;height:auto;display:block;margin:1em auto}math[displa
 source .venv/bin/activate
 python -m pip install .
 </code></pre>
-<p>For a downloaded wheel, give pip the path to the wheel instead. For the package index installation, use <code>python -m pip install ipgopt</code> once available.</p>
+<p>For a downloaded wheel, give pip the path to the wheel instead. For the package index installation, use <code>python -m pip install ipgopt</code>.</p>
 <h2 id="two-buyers-and-three-items">Two buyers and three items</h2>
 <p>Alice has four units of capacity. Bob can choose two items. Both lose profit when their choices overlap on certain items. Either can still choose any affordable set.</p>
 <pre><code class="language-python">import ipgopt as ipg

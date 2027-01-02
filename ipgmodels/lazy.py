@@ -186,7 +186,15 @@ def separate(game, objective, method, deadline, backend, start, seed, *, primal_
                             stats["node_trace"].append((passes, int(cb.cbGet(C.MIPNODE_NODCNT)),
                                                         point, key, violation, list(coeff.items()), rhs))
 
+            # Only retain relaxation bounds observed before a failed oracle.
+            # Gurobi may accept the interrupted candidate as an incumbent.
+            safe_bound = None
+
             def callback(cb, where):
+                nonlocal safe_bound
+                if failures:
+                    cb.terminate()
+                    return
                 if fractional and where == gp.GRB.Callback.MIPNODE:
                     try:
                         node_separation(cb)
@@ -197,6 +205,10 @@ def separate(game, objective, method, deadline, backend, start, seed, *, primal_
                 if where != gp.GRB.Callback.MIPSOL:
                     return
                 try:
+                    if objective != "equilibrium":
+                        b = cb.cbGet(gp.GRB.Callback.MIPSOL_OBJBND)
+                        if abs(b) < gp.GRB.INFINITY:
+                            safe_bound = b / scale
                     # Choose once per candidate. Never interrupt its exact first sweep.
                     elapsed = monotonic() - launched
                     use_bzr = trajectory and (not portfolio or elapsed < allowance / 2)
@@ -256,7 +268,7 @@ def separate(game, objective, method, deadline, backend, start, seed, *, primal_
                                 state[i] = d
                                 moved = True
                         if not moved:
-                            if primal_search or (stats is not None and sweep == 0):
+                            if objective != "min_regret" and (primal_search or sweep == 0):
                                 record(cb, state, submit=bool(sweep and primal_search))
                             break
                         if sweep == 0 and stats is not None:
@@ -272,8 +284,8 @@ def separate(game, objective, method, deadline, backend, start, seed, *, primal_
                 stats.update(solve_allowance=allowance, zr_candidates=0, bzr_candidates=0)
             master.optimize(callback)
             if failures:
-                if primal_search and isinstance(failures[0], TimeoutError):
-                    return best, False, None
+                if isinstance(failures[0], TimeoutError):
+                    return best, False, safe_bound
                 raise failures[0]
             if master.Status == gp.GRB.INFEASIBLE:
                 if best is not None:
@@ -308,7 +320,7 @@ def separate(game, objective, method, deadline, backend, start, seed, *, primal_
                     raise RuntimeError(
                         "Master objective failed the independent score check"
                     )
-            if primal_search and best is not None:
+            if best is not None:
                 if objective == "max_welfare" and bound is not None and best_value > bound + 1e-5:
                     raise RuntimeError("Master bound excludes a verified equilibrium")
                 if profile is None or (objective == "max_welfare" and

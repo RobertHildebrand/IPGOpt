@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "ipgopt"
-version = "0.2.0"
+version = "0.2.1"
 description = "Model, solve and verify pure equilibria in binary integer programming games"
 readme = "README.md"
 license = "MIT"
@@ -29,5 +29,5 @@ highs = ["highspy>=1.9"]
 [tool.scikit-build]
 wheel.packages = ["ipgmodels"]
 wheel.py-api = "py3"
-sdist.include = ["src/**", "ipgopt.py", "column_pool.py", "examples/*.ipg", "CMakeLists.txt", "ipgmodels/*.py", "docs/*.md", "docs/*.html", "tutorials/*.ipynb", "tutorials/*.md", "benchmarks/*.py", "benchmarks/*.md", "RELEASE.md", "PLUGINS.md", "tests/*.py", "tests/*.txt"]
+sdist.include = ["src/**", "ipgopt.py", "column_pool.py", "examples/*.ipg", "CMakeLists.txt", "ipgmodels/*.py", "docs/*.md", "docs/*.html", "tutorials/*.ipynb", "tutorials/*.md", "benchmarks/*.py", "benchmarks/timings.csv", "benchmarks/*.md", "RELEASE.md", "PLUGINS.md", "tests/*.py", "tests/*.txt"]
 sdist.exclude = ["book/**", "bin", "build", "dist", ".venv", "**/__pycache__/**", "**/*.pyc"]

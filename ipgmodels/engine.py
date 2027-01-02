@@ -246,6 +246,7 @@ def solve_game(
     seed=17,
     max_sweeps=100,
     primal_search=False,
+    seed_equilibrium=True,
     callback_stats=None,
     advisor=None,
 ):
@@ -265,6 +266,8 @@ def solve_game(
         raise ValueError(
             "Minimum potential is supported by flow on routing and assignment games"
         )
+    if not isinstance(seed_equilibrium, bool):
+        raise TypeError("seed_equilibrium must be a boolean")
     if not isinstance(primal_search, bool):
         raise ValueError("primal_search must be a boolean")
     if primal_search or callback_stats is not None:
@@ -359,6 +362,22 @@ def solve_game(
         raise ValueError("Deletion only tests pure equilibria")
     if start is not None and method in ("exact", "native-exact", "origins", "flow"):
         raise ValueError("Enumeration does not use a start")
+    # A complete no-improvement sweep certifies the seed. Keep the same
+    # deadline for the master, including model construction and seeding.
+    fallback = None
+    if (method in ("zr", "bzr") and objective in ("equilibrium", "max_welfare")
+            and k is not None and backend == "auto" and seed_equilibrium):
+        stop = min(deadline, begin + min(0.05, 0.15 * seconds))
+        if monotonic() < stop:
+            try:
+                sweeps = min(max_sweeps, 1 if start is not None else 4)
+                candidate, stable, _ = brd(k, start, backend, stop, sweeps)
+                if stable and (start is None or candidate == start):
+                    fallback = start = candidate
+            except TimeoutError:
+                pass
+        if callback_stats is not None:
+            callback_stats["seed_verified"] = fallback is not None
     try:
         if method in ("core", "weighted-core", "open-core", "guard20", "component-core", "adaptive-open", "adaptive-potential", "approx-core", "damped", "joint", "native-exact", "deletion"):
             if not fits(k, method == "deletion"):
@@ -418,6 +437,14 @@ def solve_game(
             )
     except TimeoutError:
         x, done, bound = None, False, None
+    if fallback is not None:
+        def welfare(plan):
+            return sum(g.utility(i, a, plan) for i, a in enumerate(plan))
+
+        if x is None or (objective == "max_welfare" and welfare(fallback) > welfare(x)):
+            if done or (bound is not None and welfare(fallback) > bound + 1e-5):
+                raise RuntimeError("Master result excludes a verified start")
+            x = fallback
     evidence = verify_game(g, x, backend=backend) if x is not None else None
     status = "limit"
     if evidence and evidence.is_equilibrium and objective == "equilibrium":

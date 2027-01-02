@@ -1,4 +1,6 @@
-# IPGOpt 0.2.0 · December 31, 2026
+# IPGOpt 0.2.1 · January 2, 2027
+
+ZR and BZR now try a short best-response search on recognized knapsacks with the default response backend. A verified equilibrium can survive a timeout as a welfare incumbent. Check the status before claiming optimality. Pass `seed_equilibrium=False` to disable automatic seeding. See the [solver options](docs/solver-options.md) and [benchmark data](benchmarks/README.md).
 
 Use Python 3.10 or later. Wheels are built for Windows x64, macOS 14 or later on Apple Silicon, and Linux x86-64 with glibc 2.24 or later. It covers pure strategies under independent constraints. Mixed and generalized Nash games are planned separately.
 

@@ -26,7 +26,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install build ninja highspy ortools
+      - name: Enable small Gurobi models and check the bundled license
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install "gurobipy>=11"
+          python -I -c "import gurobipy as gp; m = gp.Model(); m.addVar(vtype='B'); m.optimize(); assert m.Status == gp.GRB.OPTIMAL"
+      - run: python -m pip install build ninja highspy ortools scipy
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -62,6 +67,9 @@ jobs:
       - if: runner.os != 'Linux'
         shell: bash
         run: mkdir wheels && cp dist/*.whl wheels/
+      - name: Require the installed Gurobi adapter
+        if: runner.os == 'Linux'
+        run: python -I -c "from ipgmodels import available; assert 'gurobi' in available()"
       - uses: actions/upload-artifact@v4
         with:
           name: package-${{ runner.os }}
@@ -95,11 +103,11 @@ jobs:
                   with zipfile.ZipFile(p) as z:
                       raw = z.read(next(n for n in z.namelist() if n.endswith(".dist-info/METADATA")))
               else:
-                  assert p.name == "ipgopt-0.2.0.tar.gz"
+                  assert p.name == "ipgopt-0.2.1.tar.gz"
                   with tarfile.open(p) as t:
-                      raw = t.extractfile("ipgopt-0.2.0/PKG-INFO").read()
+                      raw = t.extractfile("ipgopt-0.2.1/PKG-INFO").read()
               m = email.message_from_bytes(raw)
-              assert m["Name"].lower() == "ipgopt" and m["Version"] == "0.2.0"
+              assert m["Name"].lower() == "ipgopt" and m["Version"] == "0.2.1"
               if os.getenv("CONFIRM"):
                   assert os.environ["CONFIRM"] == os.environ["GITHUB_REF_NAME"] == "v" + m["Version"]
                   assert not any(c.startswith("Private ::") for c in m.get_all("Classifier", []))
@@ -117,8 +125,8 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       github.repository == 'RobertHildebrand/IPGOpt' &&
       github.event.repository.private == false &&
-      github.ref == 'refs/tags/v0.2.0' &&
-      inputs.confirm == 'v0.2.0'
+      github.ref == 'refs/tags/v0.2.1' &&
+      inputs.confirm == 'v0.2.1'
     runs-on: ubuntu-latest
     environment: pypi
     concurrency: pypi-release

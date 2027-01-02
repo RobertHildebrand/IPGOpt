@@ -23,7 +23,7 @@ class Primal(unittest.TestCase):
             for primal in (True, False):
                 stats = {}
                 result = example().solve(objective="max_welfare", method=method,
-                                         primal_search=primal, callback_stats=stats)
+                                         primal_search=primal, seed_equilibrium=False, callback_stats=stats)
                 self.assertEqual((result.status, result.welfare), ("optimal", 14))
                 self.assertTrue(result.verify().is_equilibrium)
                 self.assertEqual(stats["offers"] > 0, primal)
@@ -56,6 +56,52 @@ class Primal(unittest.TestCase):
 
     def test_timeout_is_not_a_proof(self):
         with patch("ipgmodels.lazy.response", side_effect=TimeoutError):
-            r=example().solve(method="bzr", primal_search=True, objective="max_welfare")
+            r=example().solve(method="bzr", primal_search=True, seed_equilibrium=False, objective="max_welfare")
             self.assertEqual(r.status,"limit")
             self.assertIsNone(r.profile)
+
+    def test_callback_timeout_keeps_seed(self):
+        for method in ("zr", "bzr"):
+            for objective in ("max_welfare", "equilibrium"):
+                with patch("ipgmodels.lazy.response", side_effect=TimeoutError):
+                    result = example().solve(method=method, objective=objective)
+                self.assertTrue(result.verify().is_equilibrium)
+                self.assertEqual(result.status, "incumbent" if objective == "max_welfare" else "equilibrium")
+
+    def test_seed_survives_setup_timeout(self):
+        with patch("ipgmodels.lazy.separate", side_effect=TimeoutError):
+            r = example().solve(method="zr", objective="max_welfare")
+            self.assertEqual(r.status, "incumbent")
+            self.assertTrue(r.verify().is_equilibrium)
+            self.assertFalse(r.is_certified)
+            cold = example().solve(method="zr", objective="max_welfare", seed_equilibrium=False)
+            self.assertIsNone(cold.profile)
+
+    def test_user_start_preserved(self):
+        with patch("ipgmodels.lazy.separate", return_value=(None,False,None)) as solve:
+            r = example().solve(method="bzr", start=((),()), objective="max_welfare")
+            self.assertEqual(solve.call_args.args[5], ((),()))
+            self.assertIsNone(r.profile)
+
+    def test_timeout_after_accepted_candidate_without_primal_search(self):
+        from ipgmodels.lazy import response
+
+        for method in ("zr", "bzr"):
+            stats = {}
+
+            def interrupt_after_first(*args):
+                if stats["verified"]:
+                    raise TimeoutError
+                return response(*args)
+
+            with patch("ipgmodels.lazy.response", side_effect=interrupt_after_first):
+                r = example().solve(
+                    method=method, objective="max_welfare", callback_stats=stats,
+                    start=((1, 2), (0, 1)), seed_equilibrium=False,
+                )
+            # Some solver versions may finish before another callback is needed.
+            self.assertIn(r.status, ("incumbent", "optimal"))
+            self.assertEqual(r.welfare, 14)
+            self.assertTrue(r.verify().is_equilibrium)
+            if r.best_bound is not None:
+                self.assertGreaterEqual(r.best_bound, 14)
