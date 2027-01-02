@@ -17,7 +17,12 @@ Run `python benchmarks/summarize.py` on the [per-game timing table](timings.csv)
 | Same test | Weighted core vs our Cut-and-Play implementation | 43 vs 12 | 12 | **83.61×** |
 | Find a pure equilibrium · 72 public games, 1 s | Weighted core vs RRR-BRD | 57 vs 54 | 54 | **22.95×** |
 | Prove best welfare or absence · 72 public games, 1 s | BZR vs open-source ZERO | 39 vs 24 | 24 | **2.32×** |
+| Same proof task | Lee BZR vs Lee ZR | 39 vs 35 | 32 | **1.09×** |
+| Same proof task | Deletion (S) vs Lee BZR | 33 vs 39 | 16 | **2.79×** |
+| Same proof task | Warm-started deletion vs Lee BZR | 33 vs 39 | 16 | **2.23×** |
 | First equilibrium · 150 ARC games, 1,800 s | BZR vs ZR | 119 vs 114 | 114 | **12.35×** |
+
+On the 72 public games, Lee’s BZR closed 39 cases and deletion closed 33. Deletion was faster at the median on the 16 games both closed. The `zr` entry uses Lee’s callback, while `zero` uses the ZERO project’s implementation. The summary script lists BZR first. For the two deletion rows above we compute the median in the reverse direction from individual times. With an even number of observations, the reciprocal of a median can differ from the median of the reciprocals.
 
 For each game both methods solved, we divided the second method’s wall time by the first method’s wall time. The table reports the median of these ratios. The short tests include startup. Adapted Zero Regrets can keep working after finding an equilibrium, and only pure returns count for Cut-and-Play.
 
